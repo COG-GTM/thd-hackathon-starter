@@ -35,7 +35,17 @@ app.use(bodyParser.json())
 app.use(bodyParser.urlencoded({ extended: false }))
 app.use(cookieParser())
 
-app.use(session({ keys: [process.env.cookieSigningKey || 'secretkey1'] }))
+// Comma-separated to allow key rotation: the first key signs, all keys verify.
+const cookieSigningKeys = (process.env.cookieSigningKey || '')
+  .split(',')
+  .map(key => key.trim())
+  .filter(Boolean)
+if (cookieSigningKeys.length === 0) {
+  throw new Error(
+    'cookieSigningKey environment variable must be set to a high-entropy secret'
+  )
+}
+app.use(session({ keys: cookieSigningKeys }))
 
 app.use(passport.initialize())
 app.use(passport.session())
