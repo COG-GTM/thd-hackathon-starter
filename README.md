@@ -22,6 +22,12 @@ If you don't have docker installed, install [docker desktop](https://www.docker.
 
 From there, clone the repository into your workspace of choice. 
 
+The API refuses to start without a session cookie signing key, so set one first:
+
+```
+export cookieSigningKey=$(openssl rand -hex 32)
+```
+
 Finally, make sure you are on public wifi and then run the following command from your favorite terminal: 
 
 ```

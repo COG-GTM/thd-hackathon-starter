@@ -4,6 +4,8 @@ services:
     build:
       context: ./api
       dockerfile: dockerfile.dev
+    environment:
+      - cookieSigningKey
     ports:
       - "3002:3002"
       - "56745:56745"
