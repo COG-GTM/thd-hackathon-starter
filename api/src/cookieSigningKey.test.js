@@ -21,15 +21,15 @@ const getCookie = (setCookie, name) =>
     .slice(name.length + 1)
 
 describe('cookie signing key', () => {
-  it.each([undefined, '', ' , '])(
+  it.each([undefined, '', '   ', 'secretkey1'])(
     'refuses to start when cookieSigningKey is %p',
     cookieSigningKey => {
       expect(() => loadApp(cookieSigningKey)).toThrow(/cookieSigningKey/)
     }
   )
 
-  it('signs session cookies with the configured keys only', async () => {
-    const app = loadApp('new-test-key, old-test-key')
+  it('signs session cookies with the configured key only', async () => {
+    const app = loadApp('test-cookie-signing-key')
     const Account = require('mongoose').model('Account')
     await Account.deleteMany({})
 
@@ -49,7 +49,9 @@ describe('cookie signing key', () => {
     const signed = `express:sess=${getCookie(setCookie, 'express:sess')}`
     const signature = getCookie(setCookie, 'express:sess.sig')
 
-    expect(new Keygrip(['new-test-key']).verify(signed, signature)).toBe(true)
+    expect(
+      new Keygrip(['test-cookie-signing-key']).verify(signed, signature)
+    ).toBe(true)
     expect(new Keygrip(['secretkey1']).verify(signed, signature)).toBe(false)
   })
 })

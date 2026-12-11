@@ -22,7 +22,7 @@ If you don't have docker installed, install [docker desktop](https://www.docker.
 
 From there, clone the repository into your workspace of choice. 
 
-The API refuses to start without a session cookie signing key, so set one first (a comma-separated list rotates keys: the first signs, all verify):
+The API refuses to start without a session cookie signing key, so set one first:
 
 ```
 export cookieSigningKey=$(openssl rand -hex 32)
